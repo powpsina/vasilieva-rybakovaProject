@@ -40,8 +40,8 @@ namespace CalculatorApp
                         Console.WriteLine("Функция умножения не реализована");
                         break;
                     case "6":
-                        Console.WriteLine("Функция деления не реализована");
-                        break;
+                        Divide();
+                        break();
                     case "7":
                         exit = true;
                         break;
@@ -49,6 +49,56 @@ namespace CalculatorApp
                         Console.WriteLine("Неверный выбор. Попробуйте снова.");
                         break;
                 }
+            }
+        }
+
+        static void Divide()
+        {
+            try
+            {
+                // Проверяем, были ли введены значения
+                if (A == 0 && B == 0)
+                {
+                    Console.WriteLine("Сначала введите A и B используя пункты 1 и 2 меню!");
+                    Console.WriteLine("Для демонстрации используем тестовые значения: A=10, B=2");
+                    
+                    double testA = 10;
+                    double testB = 2;
+                    
+                    // Проверка деления на ноль
+                    if (testB == 0)
+                    {
+                        Console.WriteLine("Ошибка: деление на ноль невозможно!");
+                        return;
+                    }
+                    
+                    double result = testA / testB;
+                    Console.WriteLine($"=== Деление (тестовый режим) ===");
+                    Console.WriteLine($"{testA} / {testB} = {result}");
+                    Console.WriteLine($"=================================");
+                }
+                else
+                {
+                    // Проверка деления на ноль
+                    if (B == 0)
+                    {
+                        Console.WriteLine("Ошибка: деление на ноль невозможно!");
+                        return;
+                    }
+                    
+                    double result = A / B;
+                    Console.WriteLine($"=== Деление ===");
+                    Console.WriteLine($"{A} / {B} = {result}");
+                    Console.WriteLine($"===============");
+                }
+            }
+            catch (DivideByZeroException)
+            {
+                Console.WriteLine("Ошибка: деление на ноль!");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Ошибка при делении: {ex.Message}");
             }
         }
     }
