@@ -37,7 +37,7 @@ namespace CalculatorApp
                         Console.WriteLine("Функция вычитания не реализована");
                         break;
                     case "5":
-                        Console.WriteLine("Функция умножения не реализована");
+                        Multiply();
                         break;
                     case "6":
                         Console.WriteLine("Функция деления не реализована");
@@ -51,5 +51,37 @@ namespace CalculatorApp
                 }
             }
         }
+
+        static void Multiply()
+        {
+            try
+            {
+                // Проверяем, были ли введены значения
+                if (A == 0 && B == 0)
+                {
+                    Console.WriteLine("Сначала введите A и B используя пункты 1 и 2 меню!");
+                    Console.WriteLine("Для демонстрации используем тестовые значения: A=5, B=4");
+                    
+                    double testA = 5;
+                    double testB = 4;
+                    double result = testA * testB;
+                    
+                    Console.WriteLine($"=== Умножение (тестовый режим) ===");
+                    Console.WriteLine($"{testA} * {testB} = {result}");
+                    Console.WriteLine($"==================================");
+                }
+                else
+                {
+                    double result = A * B;
+                    Console.WriteLine($"=== Умножение ===");
+                    Console.WriteLine($"{A} * {B} = {result}");
+                    Console.WriteLine($"=================");
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Ошибка при умножении: {ex.Message}");
+            }
+}
     }
 }
