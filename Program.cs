@@ -28,7 +28,7 @@ namespace CalculatorApp
                         EnterA();
                         break;
                     case "2":
-                        Console.WriteLine("Функция ввода В не реализована");
+                        EnterB();
                         break;
                     case "3":
                         Console.WriteLine("Функция сложения не реализована");
@@ -59,6 +59,25 @@ namespace CalculatorApp
                         string input = Console.ReadLine();
                         A = Convert.ToDouble(input);
                         Console.WriteLine($"Значение A установлено: {A}");
+                    }
+                    catch (FormatException)
+                    {
+                        Console.WriteLine("Ошибка! Введите число.");
+                    }
+                    catch (Exception ex)
+                    {
+                        Console.WriteLine($"Произошла ошибка: {ex.Message}");
+                    }
+                }
+
+            static void EnterB()
+                {
+                    try
+                    {
+                        Console.Write("Введите значение B: ");
+                        string input = Console.ReadLine();
+                        B = Convert.ToDouble(input);
+                        Console.WriteLine($"Значение B установлено: {B}");
                     }
                     catch (FormatException)
                     {
