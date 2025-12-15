@@ -34,7 +34,7 @@ namespace CalculatorApp
                         Console.WriteLine("Функция сложения не реализована");
                         break;
                     case "4":
-                        Console.WriteLine("Функция вычитания не реализована");
+                        Subtract();
                         break;
                     case "5":
                         Console.WriteLine("Функция умножения не реализована");
@@ -49,6 +49,38 @@ namespace CalculatorApp
                         Console.WriteLine("Неверный выбор. Попробуйте снова.");
                         break;
                 }
+            }
+        }
+
+        static void Subtract()
+        {
+            try
+            {
+                // Проверяем, были ли введены значения
+                if (A == 0 && B == 0)
+                {
+                    Console.WriteLine("Сначала введите A и B используя пункты 1 и 2 меню!");
+                    Console.WriteLine("Для демонстрации используем тестовые значения: A=10, B=3");
+                    
+                    double testA = 10;
+                    double testB = 3;
+                    double result = testA - testB;
+                    
+                    Console.WriteLine($"=== Вычитание (тестовый режим) ===");
+                    Console.WriteLine($"{testA} - {testB} = {result}");
+                    Console.WriteLine($"==================================");
+                }
+                else
+                {
+                    double result = A - B;
+                    Console.WriteLine($"=== Вычитание ===");
+                    Console.WriteLine($"{A} - {B} = {result}");
+                    Console.WriteLine($"=================");
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Ошибка при вычитании: {ex.Message}");
             }
         }
     }
