@@ -24,8 +24,8 @@ namespace CalculatorApp
                 string choice = Console.ReadLine();
                 switch (choice)
                 {
-                    case "1":
-                        Console.WriteLine("Функция ввода А не реализована");
+                    ccase "1":
+                        EnterA();
                         break;
                     case "2":
                         Console.WriteLine("Функция ввода В не реализована");
@@ -50,6 +50,25 @@ namespace CalculatorApp
                         break;
                 }
             }
+
+            static void EnterA()
+                {
+                    try
+                    {
+                        Console.Write("Введите значение A: ");
+                        string input = Console.ReadLine();
+                        A = Convert.ToDouble(input);
+                        Console.WriteLine($"Значение A установлено: {A}");
+                    }
+                    catch (FormatException)
+                    {
+                        Console.WriteLine("Ошибка! Введите число.");
+                    }
+                    catch (Exception ex)
+                    {
+                        Console.WriteLine($"Произошла ошибка: {ex.Message}");
+                    }
+                }
         }
     }
 }
