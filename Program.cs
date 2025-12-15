@@ -31,7 +31,7 @@ namespace CalculatorApp
                         EnterB();
                         break;
                     case "3":
-                        Console.WriteLine("Функция сложения не реализована");
+                        Add();
                         break;
                     case "4":
                         Console.WriteLine("Функция вычитания не реализована");
@@ -88,6 +88,22 @@ namespace CalculatorApp
                         Console.WriteLine($"Произошла ошибка: {ex.Message}");
                     }
                 }
+        }
+
+        static void Add()
+        {
+            // Для тестирования можно временно задать значения
+            // В финальной версии они будут введены пользователем
+            if (A == 0 && B == 0)
+            {
+                Console.WriteLine("Значения по умолчанию: A=0, B=0");
+                Console.WriteLine("В финальной версии используйте пункты 1 и 2 для ввода");
+            }
+            
+            double result = A + B;
+            Console.WriteLine($"=== Сложение ===");
+            Console.WriteLine($"{A} + {B} = {result}");
+            Console.WriteLine($"================");
         }
     }
 }
