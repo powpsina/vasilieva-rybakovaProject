@@ -24,7 +24,7 @@ namespace CalculatorApp
                 string choice = Console.ReadLine();
                 switch (choice)
                 {
-                    ccase "1":
+                    case "1":
                         EnterA();
                         break;
                     case "2":
@@ -40,7 +40,7 @@ namespace CalculatorApp
                         Multiply();
                         break;
                     case "6":
-                        Console.WriteLine("Функция деления не реализована");
+                        Divide();
                         break;
                     case "7":
                         exit = true;
@@ -51,7 +51,9 @@ namespace CalculatorApp
                 }
             }
 
-            static void EnterA()
+        }
+
+        static void EnterA()
                 {
                     try
                     {
@@ -88,7 +90,6 @@ namespace CalculatorApp
                         Console.WriteLine($"Произошла ошибка: {ex.Message}");
                     }
                 }
-        }
 
         static void Add()
         {
@@ -168,6 +169,54 @@ namespace CalculatorApp
             {
                 Console.WriteLine($"Ошибка при умножении: {ex.Message}");
             }
-}
+        }
+
+        static void Divide()
+        {
+            try
+            {
+                if (A == 0 && B == 0)
+                {
+                    Console.WriteLine("Сначала введите A и B используя пункты 1 и 2 меню!");
+                    Console.WriteLine("Для демонстрации используем тестовые значения: A=10, B=2");
+                    
+                    double testA = 10;
+                    double testB = 2;
+                    
+                    if (testB == 0)
+                    {
+                        Console.WriteLine("Ошибка: деление на ноль невозможно!");
+                        return;
+                    }
+                    
+                    double result = testA / testB;
+                    Console.WriteLine($"=== Деление (тестовый режим) ===");
+                    Console.WriteLine($"{testA} / {testB} = {result}");
+                    Console.WriteLine($"=================================");
+                }
+                else
+                {
+                    if (B == 0)
+                    {
+                        Console.WriteLine("Ошибка: деление на ноль невозможно!");
+                        return;
+                    }
+                    
+                    double result = A / B;
+                    Console.WriteLine($"=== Деление ===");
+                    Console.WriteLine($"{A} / {B} = {result}");
+                    Console.WriteLine($"===============");
+                }
+            }
+            catch (DivideByZeroException)
+            {
+                Console.WriteLine("Ошибка: деление на ноль!");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Ошибка при делении: {ex.Message}");
+            }
+        }
+
     }
 }
